@@ -1,0 +1,5 @@
+node_modules/
+_site/
+.orca-scratch/
+*.tmp
+.DS_Store

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "atomic-orca-cat",
+  "displayName": "Atomic Orca Cat",
+  "version": "0.3.0",
+  "description": "Conducts multi-agent Antigravity flows (/orca) across 6 Gemini atomic seats + built-ins with adversarial review, /ship-it autonomous releases, and a live interactive Atomic Orbital Observatory.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "/orca Implement a feature with a plan, parallel subagents, and an independent test pass",
+    "/orca Investigate and fix a tricky bug using the Engineer/Detective escalation ladder",
+    "/ship-it Run checks, open a PR, merge to main, deploy, and verify live",
+    "Open the Atomic Orbital Observatory (Orca Stage) to inspect active subagents and crew shells"
+  ],
+  "author": {
+    "name": "the-kringel",
+    "url": "https://github.com/the-kringel"
+  },
+  "homepage": "https://the-kringel.github.io/atomic-orca-cat/",
+  "repository": "https://github.com/the-kringel/atomic-orca-cat",
+  "license": "MIT",
+  "keywords": [
+    "orchestration",
+    "subagents",
+    "observatory",
+    "ship-it",
+    "mcp-app",
+    "gemini",
+    "atomic-neon-cat"
+  ]
+}
