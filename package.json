@@ -1,0 +1,18 @@
+{
+  "name": "atomic-orca-cat",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "Google Antigravity multi-agent conductor plugin (/orca + /ship-it) featuring chibi Atomic Neon Cat crew sprites and an interactive Atomic Orbital Observatory MCP App.",
+  "homepage": "https://the-kringel.github.io/atomic-orca-cat/",
+  "scripts": {
+    "build:ui": "node ui/build.mjs",
+    "build:site": "node site/build.mjs",
+    "gen:cast": "node docs/gen-cast.mjs",
+    "test": "node --test \"tests/*.test.mjs\""
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/ext-apps": "^1.0.1",
+    "esbuild": "^0.25.0"
+  }
+}

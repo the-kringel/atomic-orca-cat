@@ -1,0 +1,188 @@
+/* Atomic Orbital Observatory — Unslop-crafted mission control chrome.
+ * One bright moment (the deep-space Bohr Orrery + chibi Atomic Neon Cats);
+ * quiet neutral surfaces, 4px spacing scale, tabular-nums, full dark & light contrast. */
+:root {
+  color-scheme: dark light;
+  --bg-0: var(--color-background-primary, #0c1018);
+  --bg-1: var(--color-background-secondary, #131926);
+  --bg-2: var(--color-background-tertiary, #1b2234);
+  --fg-0: var(--color-text-primary, #e6edf6);
+  --fg-1: var(--color-text-secondary, #9aa6b8);
+  --fg-2: var(--color-text-tertiary, #6e7b8f);
+  --bd-0: var(--color-border-primary, rgba(226, 232, 240, 0.09));
+  --bd-1: var(--color-border-secondary, rgba(226, 232, 240, 0.16));
+  --accent: #0284c7;
+  --accent-fg: #38bdf8;
+  --amber: #d97706;
+  --amber-fg: #f59e0b;
+  --emerald: #059669;
+  --emerald-fg: #34d399;
+  --crimson: #dc2626;
+  --crimson-fg: #f87171;
+  --font: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif);
+}
+
+:root[data-theme="light"] {
+  --bg-0: var(--color-background-primary, #f8fafc);
+  --bg-1: var(--color-background-secondary, #ffffff);
+  --bg-2: var(--color-background-tertiary, #f1f5f9);
+  --fg-0: var(--color-text-primary, #0f172a);
+  --fg-1: var(--color-text-secondary, #475569);
+  --fg-2: var(--color-text-tertiary, #64748b);
+  --bd-0: var(--color-border-primary, rgba(15, 23, 42, 0.09));
+  --bd-1: var(--color-border-secondary, rgba(15, 23, 42, 0.16));
+  --accent-fg: #0369a1;
+  --amber-fg: #b45309;
+  --emerald-fg: #047857;
+  --crimson-fg: #b91c1c;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 12px 16px 24px;
+  background: var(--bg-0);
+  color: var(--fg-0);
+  font-family: var(--font);
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+.stage-wrap { display: flex; flex-direction: column; gap: 12px; max-width: 760px; margin: 0 auto; }
+
+/* Header */
+.hdr {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 12px; border-radius: 12px;
+  background: var(--bg-1);
+  border: 1px solid var(--bd-0);
+}
+.hdr-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.hdr-cat { width: 32px; height: 32px; flex: none; object-fit: contain; }
+.hdr-title {
+  font-size: 15px; font-weight: 600; margin: 0; flex: 1; min-width: 120px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.chip {
+  font-size: 11px; font-weight: 500;
+  padding: 2px 8px; border-radius: 6px;
+  background: var(--bg-2); color: var(--fg-1); border: 1px solid var(--bd-0);
+}
+.chip.done { color: var(--emerald-fg); }
+.chip.review { color: var(--accent-fg); }
+
+.conn-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--fg-1); }
+.conn-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); }
+.conn-dot.err { background: var(--amber); }
+
+.flow-sel {
+  background: var(--bg-2); color: var(--fg-0); border: 1px solid var(--bd-0);
+  border-radius: 6px; padding: 3px 8px; font-size: 11px; max-width: 160px;
+}
+
+/* Segmented progress bar */
+.bar-row { display: flex; align-items: center; gap: 8px; }
+.seg-bar { display: flex; gap: 2px; flex: 1; height: 6px; border-radius: 3px; overflow: hidden; background: var(--bg-2); }
+.seg { flex: 1; height: 100%; border-radius: 2px; transition: background-color 150ms ease; }
+.seg.planned { background: var(--fg-2); opacity: 0.35; }
+.seg.playing { background: var(--accent); }
+.seg.waiting { background: var(--amber); }
+.seg.done { background: var(--emerald); }
+.seg.failed { background: var(--crimson); }
+.tally { font-size: 11px; color: var(--fg-1); font-variant-numeric: tabular-nums; }
+
+/* The One Bright Moment: Atomic Orbital Observatory */
+.orrery-box {
+  width: 100%; border-radius: 12px; overflow: hidden;
+  border: 1px solid var(--bd-1); background: #060912;
+}
+.orrery-box svg { display: block; width: 100%; height: auto; }
+
+/* Actionable Quota / Failure Strip */
+.alert-strip {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 10px 12px; border-radius: 10px;
+  background: var(--bg-1);
+  border: 1px solid var(--crimson);
+}
+.alert-item { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.alert-msg { flex: 1; min-width: 160px; font-size: 12px; color: var(--crimson-fg); }
+
+/* Buttons */
+.btn {
+  appearance: none; border: 1px solid var(--bd-1); background: var(--bg-2); color: var(--fg-0);
+  border-radius: 8px; padding: 4px 10px; font-size: 11px; font-weight: 500; cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+.btn:hover { border-color: var(--fg-2); }
+.btn:focus-visible { outline: 2px solid var(--accent-fg); outline-offset: 1px; }
+.btn.primary { background: var(--amber); border-color: var(--amber); color: #ffffff; }
+.btn.ghost { background: transparent; border-color: transparent; color: var(--fg-1); }
+.btn.ghost:hover { color: var(--fg-0); background: var(--bg-2); }
+
+/* Sections & Rows */
+.sec-hdr {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 600; color: var(--fg-0); margin-top: 4px;
+}
+.sec-dot { width: 8px; height: 8px; border-radius: 50%; }
+.sec-cnt { color: var(--fg-2); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+.card-list { display: flex; flex-direction: column; gap: 6px; }
+.row {
+  display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 10px;
+  background: var(--bg-1); border: 1px solid var(--bd-0);
+}
+.row.waiting { border-color: var(--amber); }
+.row.compact { padding: 6px 12px; }
+.row-art { width: 38px; height: 38px; flex: none; display: grid; place-items: center; }
+.row.compact .row-art { width: 28px; height: 28px; }
+.row-art img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.row-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.row-title-line { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.row-title { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row.waiting .row-title { color: var(--amber-fg); }
+.elem-tag {
+  font-size: 10px; font-weight: 600; font-variant-numeric: tabular-nums;
+  padding: 1px 5px; border-radius: 4px; background: var(--bg-2); color: var(--fg-1);
+  border: 1px solid var(--bd-0); flex: none;
+}
+.badge-ready { font-size: 10px; font-weight: 500; color: var(--emerald-fg); flex: none; }
+.badge-blocked { font-size: 10px; font-weight: 500; color: var(--fg-2); flex: none; }
+.row-meta { font-size: 11px; color: var(--fg-1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.row-doing { font-size: 11px; color: var(--accent-fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row-wait-msg { font-size: 11px; color: var(--amber-fg); }
+.row-actions { display: flex; align-items: center; gap: 4px; flex: none; }
+
+/* Main checklist */
+.checklist { padding: 8px 12px; border-radius: 10px; background: var(--bg-1); border: 1px solid var(--bd-0); }
+.checklist-top { display: flex; align-items: center; gap: 8px; }
+.checklist-cur { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+.checklist-items { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--bd-0); display: flex; flex-direction: column; gap: 4px; font-size: 11px; }
+.chk-done { color: var(--fg-2); }
+
+/* Inspector Drawer */
+.drawer {
+  position: fixed; inset: 0 0 0 auto; width: min(380px, 94vw);
+  background: var(--bg-1); border-left: 1px solid var(--bd-1);
+  box-shadow: -8px 0 28px rgba(0, 0, 0, 0.28);
+  padding: 16px; display: none; flex-direction: column; gap: 12px; z-index: 40;
+  overflow-y: auto;
+}
+.drawer.open { display: flex; }
+.drawer-hdr { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.drawer-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 11px; color: var(--fg-1); font-variant-numeric: tabular-nums; }
+.timeline { display: flex; flex-direction: column; gap: 6px; }
+.tl-item { padding: 8px 10px; border-radius: 8px; background: var(--bg-2); font-size: 11px; border: 1px solid var(--bd-0); }
+.tl-top { display: flex; justify-content: space-between; color: var(--fg-2); font-size: 10px; margin-bottom: 2px; font-variant-numeric: tabular-nums; }
+.steer-form { display: flex; gap: 8px; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--bd-0); }
+.steer-input {
+  flex: 1; background: var(--bg-0); color: var(--fg-0); border: 1px solid var(--bd-1);
+  border-radius: 8px; padding: 6px 10px; font-size: 12px;
+}
+
+.empty {
+  padding: 20px; text-align: center; color: var(--fg-1);
+  background: var(--bg-1); border-radius: 10px; border: 1px dashed var(--bd-1);
+}
