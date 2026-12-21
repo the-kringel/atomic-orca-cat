@@ -97,3 +97,30 @@ test('incremental cursor accumulates exact tokens across appends and resets on r
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('marks subagent ended when final tool call is send_message followed by GENERIC DONE', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'orca-tr-send-'));
+  const file = join(dir, 'transcript.jsonl');
+  try {
+    clearTranscriptCache();
+    writeFileSync(
+      file,
+      [
+        JSON.stringify({
+          step_index: 0,
+          type: 'PLANNER_RESPONSE',
+          status: 'DONE',
+          tool_calls: [{ name: 'send_message', args: {} }],
+        }),
+        JSON.stringify({ step_index: 1, type: 'GENERIC', status: 'DONE' }),
+      ].join('\n'),
+      'utf8',
+    );
+    const res = summarizeTranscript(file);
+    assert.equal(res.doing, 'send_message');
+    assert.equal(res.ended, true);
+  } finally {
+    clearTranscriptCache();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
