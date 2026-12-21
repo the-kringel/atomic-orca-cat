@@ -89,3 +89,31 @@ test('blockedBy, isReady, and actionable alerts for waiting/failed/quota rows', 
   assert.equal(s.alerts[0].id, 'f1');
   assert.equal(s.alerts[0].isQuotaError, true);
 });
+
+test('finished score docks stale playing workers and resolves planned tasks to done', () => {
+  const s = buildStage({
+    now: NOW,
+    score: {
+      title: 'Done Flow',
+      phase: 'close',
+      tasks: [
+        { title: 'Subtask 1', player: 'chef', kind: 'subagent' },
+        { title: 'Subtask 2', player: 'racer', kind: 'subagent', after: [1] },
+      ],
+      accepted: 2,
+      isFinished: true,
+      finishedAt: NOW - 1000,
+    },
+    facts: [fact('w1', 'Subtask 1', { state: 'playing' })],
+  });
+  assert.equal(s.counts.playing, 0);
+  assert.equal(s.counts.planned, 0);
+  assert.equal(s.counts.done, 2);
+  assert.deepEqual(
+    s.rows.map(r => [r.title, r.state]),
+    [
+      ['Subtask 2', 'done'],
+      ['Subtask 1', 'done'],
+    ],
+  );
+});

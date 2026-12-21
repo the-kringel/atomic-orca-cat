@@ -54,12 +54,18 @@ if (Test-Path $UiSrc) {
   Copy-Item -Force $UiSrc (Join-Path $UiDest 'stage.html')
 }
 
-# Copy docs/cast for README badges if present
+# Copy docs assets referenced by README.md (hero, crew poster, and crew badges)
+$DocsDest = Join-Path $Dest 'docs'
+New-Item -ItemType Directory -Force -Path $DocsDest | Out-Null
+foreach ($df in @('atomic-orca-cat.jpg', 'cast.svg')) {
+  $src = Join-Path (Join-Path $RepoRoot 'docs') $df
+  if (Test-Path $src) { Copy-Item -Force $src (Join-Path $DocsDest $df) }
+}
 $DocsCast = Join-Path $RepoRoot 'docs\cast'
 if (Test-Path $DocsCast) {
-  $DocsDest = Join-Path $Dest 'docs'
-  New-Item -ItemType Directory -Force -Path $DocsDest | Out-Null
-  Copy-Item -Recurse -Force $DocsCast (Join-Path $DocsDest 'cast')
+  $CastDest = Join-Path $DocsDest 'cast'
+  New-Item -ItemType Directory -Force -Path $CastDest | Out-Null
+  Copy-Item -Recurse -Force (Join-Path $DocsCast '*') $CastDest
 }
 
 Write-Output "Installed atomic-orca-cat to $Dest"

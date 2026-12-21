@@ -27,8 +27,11 @@ if [[ -f "$REPO_ROOT/ui/stage.html" ]]; then
   cp "$REPO_ROOT/ui/stage.html" "$DEST/ui/stage.html"
 fi
 
+mkdir -p "$DEST/docs"
+for df in atomic-orca-cat.jpg cast.svg; do
+  [[ -f "$REPO_ROOT/docs/$df" ]] && cp "$REPO_ROOT/docs/$df" "$DEST/docs/$df"
+done
 if [[ -d "$REPO_ROOT/docs/cast" ]]; then
-  mkdir -p "$DEST/docs"
   cp -R "$REPO_ROOT/docs/cast" "$DEST/docs/cast"
 fi
 
